@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming Platform - Масштабты Дизайн</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+
+        :root {
+            --color-dark-bg: #171a21;
+          --color-main-bg: #1b2838;
+            --color-subheader-bg: #2a475e; 
+            --color-blue-accent: #66c0f4; 
+            --color-green-btn: #5b7e28; 
+            --color-text-light: #c7d5e0;
+            --color-text-faded: #a0b2c1;
+        }
+
+        body {
+            font-family: "Arial", sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-main-bg);
+            color: var(--color-text-light);
+            min-height: 100vh;
+        }
+        a {
+            color: var(--color-text-light);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .header-main {
+            background-color: var(--color-dark-bg);
+            padding: 10px 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-and-main-nav { display: flex; align-items: center; gap: 20px; }
+        .gp-logo { display: block; filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.5)); margin-right: 20px; }
+        
+        .main-nav { display: flex; gap: 20px; }
+        .nav-item {
+            text-transform: uppercase; font-size: 14px; padding: 10px 0; line-height: 1;
+        }
+        .nav-item:hover { color: #ffffff; }
+        .nav-item.active { color: #ffffff; font-weight: bold; border-bottom: 2px solid var(--color-blue-accent); }
+    
+        .user-controls { display: flex; align-items: center; font-size: 12px; gap: 15px; }
+        .install-btn {
+            background-color: var(--color-green-btn); color: #d2efa9; border: none; padding: 7px 15px; border-radius: 2px;
+            cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 5px; transition: background-color 0.2s;
+        }
+        .install-btn:hover { background-color: #72a03e; color: #ffffff; }
+        .login-link, .lang-dropdown { color: #b8b6b4; padding: 5px; }
+
+        .subheader-wrapper {
+            background-color: var(--color-subheader-bg); box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5); padding: 1px 0;
+        }
+        .subheader {
+            max-width: 1200px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: center; padding: 0 16px; height: 40px;
+        }
+        .category-nav { display: flex; margin-right: 40px; }
+        .category-item {
+            color: #e5e5e5; font-size: 13px; padding: 10px 18px; cursor: pointer; margin-right: 2px;
+            display: flex; align-items: center; gap: 5px;
+        }
+        .category-item:hover { background-color: rgba(255, 255, 255, 0.1); }
+        .category-item.active-sub {
+            background-color: #0d1e2e; color: #ffffff; box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.4);
+        }
+       
+        .search-box { display: flex; align-items: center; margin-left: auto; }
+        .search-box input {
+            background-color: #304e67; border: none; padding: 8px 12px; font-size: 13px; color: #e5e5e5;
+            outline: none; width: 200px;
+        }
+        .search-button {
+            background-color: var(--color-blue-accent); border: none; padding: 8px 12px; cursor: pointer;
+            color: var(--color-dark-bg); font-size: 14px; transition: background-color 0.2s; height: 35px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .search-button:hover { background-color: #76d0ff; }
+
+    
+        .content-area {
+            max-width: 1200px;
+            margin: 20px auto;
+            display: flex;
+            gap: 30px;
+            padding: 0 16px;
+        }
+        .sidebar {
+            width: 250px;
+            flex-shrink: 0;
+            background-color: var(--color-subheader-bg);
+            padding: 15px;
+            border-radius: 4px;
+        }
+        .profile-info {
+            background-color: var(--color-dark-bg);
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .profile-avatar {
+            width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid var(--color-blue-accent); margin-bottom: 10px;
+        }
+        .username {
+            font-size: 18px; font-weight: bold; margin-bottom: 5px; color: #ffffff;
+        }
+
+        .sidebar-nav a {
+            display: block;
+            padding: 10px 10px;
+            margin-bottom: 5px;
+            color: var(--color-text-light);
+            transition: background-color 0.2s;
+            border-radius: 3px;
+        }
+        .sidebar-nav a:hover, .sidebar-nav a.active-link {
+            background-color: #304e67;
+            color: #ffffff;
+        }
+
+        .main-content {
+            flex-grow: 1;
+        }
+        .content-header {
+            font-size: 24px;
+            border-bottom: 1px solid var(--color-subheader-bg);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .level-system-box {
+            background-color: var(--color-subheader-bg);
+            padding: 20px;
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        .level-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .level-circle {
+            background-color: var(--color-blue-accent);
+            color: var(--color-dark-bg);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .xp-bar-container {
+            width: 100%;
+            background-color: var(--color-dark-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        .xp-bar {
+            height: 20px;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A); 
+            width: 75%; 
+            transition: width 0.5s ease-in-out;
+            text-align: center;
+            color: white;
+            line-height: 20px;
+            font-size: 12px;
+            position: relative;
+        }
+        .xp-text {
+            position: absolute;
+            right: 10px;
+            color: var(--color-text-light);
+            font-size: 13px;
+        }
+
+        .achievements-grid {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        .achievement-item {
+            background-color: #304e67;
+            padding: 10px;
+            border-radius: 3px;
+            text-align: center;
+            border-left: 5px solid var(--color-green-btn);
+        }
+        .achievement-item.locked {
+            border-left-color: #666;
+            opacity: 0.5;
+        }
+        .achievement-item i {
+            font-size: 30px;
+            margin-bottom: 5px;
+            color: var(--color-blue-accent);
+        }
+        .achievement-item.locked i {
+            color: #666;
+        }
+        .achievement-item p {
+            font-size: 12px;
+            margin: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header-main">
+        <div class="header-content">
+            <div class="logo-and-main-nav">
+                <a href="#" class="logo-link">
+                    <svg class="gp-logo" viewBox="0 0 100 100" width="36" height="36">
+                        <circle cx="50" cy="50" r="45" fill="var(--color-main-bg)"/>
+                        <text x="50" y="70" font-family="Arial, sans-serif" font-size="55" font-weight="bold" fill="var(--color-blue-accent)" text-anchor="middle">GP</text>
+                    </svg>
+                </a>
+                <nav class="main-nav">
+                    <a href="#" class="nav-item">МАГАЗИН</a>
+                    <a href="#" class="nav-item active">СООБЩЕСТВО</a>
+                    <a href="#" class="nav-item">ИНФОРМАЦИЯ</a>
+                    <a href="#" class="nav-item">ПОДДЕРЖКА</a>
+                </nav>
+            </div>
+            <div class="user-controls">
+                <a href="#" class="install-btn"><i class="fa-solid fa-cloud-arrow-down"></i> Установить Gaming Platform</a>
+                <a href="#" class="login-link">войти</a>
+                <a href="#" class="lang-dropdown">язык <i class="fa-solid fa-caret-down"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <div class="subheader-wrapper">
+        <div class="subheader">
+            <nav class="category-nav">
+                <div class="category-item dropdown">Просмотр <i class="fa-solid fa-caret-down"></i></div>
+                <div class="category-item dropdown">Рекомендации <i class="fa-solid fa-caret-down"></i></div>
+                <div class="category-item dropdown active-sub">Категории <i class="fa-solid fa-caret-down"></i></div>
+                <div class="category-item dropdown">Способы игры <i class="fa-solid fa-caret-down"></i></div>
+                <div class="category-item dropdown">Особые разделы <i class="fa-solid fa-caret-down"></i></div>
+            </nav>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Поиск по магазину">
+                <button class="search-button" id="searchButton"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-area">
+
+        <div class="sidebar">
+            <div class="profile-info">
+                <img src="https://via.placeholder.com/80/66c0f4/ffffff?text=U" alt="Аватар" class="profile-avatar">
+                <div class="username">Gamer_KZ_777</div>
+                <small style="color: var(--color-green-btn);">Онлайн</small>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="active-link"><i class="fa-solid fa-user"></i> Профиль</a>
+                <a href="#"><i class="fa-solid fa-trophy"></i> Достижения</a>
+                <a href="#"><i class="fa-solid fa-gamepad"></i> Библиотека Игр</a>
+                <a href="#"><i class="fa-solid fa-comments"></i> Друзья и Чаты</a>
+                <a href="#"><i class="fa-solid fa-cog"></i> Настройки</a>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <h1 class="content-header">Игровой Профиль: Gamer_KZ_777</h1>
+
+            <div class="level-system-box">
+                <div class="level-header">
+                    <h2>Уровень Платформы</h2>
+                    <div class="level-circle" id="playerLevel">15</div>
+                </div>
+
+                <h3>Прогресс до следующего уровня (Уровень 16)</h3>
+                <div class="xp-bar-container">
+                    <div class="xp-bar" id="xpBar">
+                        <span class="xp-text" id="xpText">1500 XP / 2000 XP</span>
+                    </div>
+                </div>
+                <p style="margin-top: 15px; font-size: 14px; color: var(--color-text-faded);">
+                    Получайте XP за достижения, значки и участие в сообществе!
+                </p>
+            </div>
+
+            <h2 style="margin-top: 40px; color: #ffffff;">Последние Достижения</h2>
+            <div class="achievements-grid">
+                <div class="achievement-item">
+                    <i class="fa-solid fa-star"></i>
+                    <p>Первая Кровь</p>
+                    <small style="color: var(--color-green-btn);">Получено</small>
+                </div>
+                 <div class="achievement-item">
+                    <i class="fa-solid fa-bolt"></i>
+                    <p>Скорость света</p>
+                    <small style="color: var(--color-green-btn);">Получено</small>
+                </div>
+                <div class="achievement-item locked">
+                    <i class="fa-solid fa-lock"></i>
+                    <p>Мастер Платформы</p>
+                    <small style="color: #666;">Заблокировано</small>
+                </div>
+                <div class="achievement-item locked">
+                    <i class="fa-solid fa-diamond"></i>
+                    <p>Легенда</p>
+                    <small style="color: #666;">Заблокировано</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+       
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const currentLevel = 15;
+            const currentXP = 1500;
+            const xpToNextLevel = 2000;
+            const xpPercentage = (currentXP / xpToNextLevel) * 100;
+
+            const playerLevelElement = document.getElementById('playerLevel');
+            const xpBarElement = document.getElementById('xpBar');
+            const xpTextElement = document.getElementById('xpText');
+
+        
+            playerLevelElement.textContent = currentLevel;
+            xpBarElement.style.width = `${xpPercentage}%`;
+            xpTextElement.textContent = `${currentXP} XP / ${xpToNextLevel} XP`;
+            xpBarElement.setAttribute('title', `Прогресс: ${xpPercentage.toFixed(1)}%`);
+
+            const mainNavItems = document.querySelectorAll('.main-nav .nav-item');
+            const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+
+            mainNavItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    mainNavItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                    console.log(`Мазмұн жүктелуде: ${item.textContent.trim()}`);
+                   
+                });
+            });
+
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    sidebarLinks.forEach(i => i.classList.remove('active-link'));
+                    link.classList.add('active-link');
+                    console.log(`Профиль бөлімі ауыстырылды: ${link.textContent.trim()}`);
+                    
+                });
+            });
+
+            document.getElementById('searchButton').addEventListener('click', () => {
+                const query = document.getElementById('searchInput').value.trim();
+                if (query) {
+                    alert(`Іздеу сұрауы жіберілді: "${query}"`);
+                }
+            });
+            
+            console.log('Gaming Platform интерфейсі толық жүктелді.');
+        });
+    </script>
+</body>
+</html>
